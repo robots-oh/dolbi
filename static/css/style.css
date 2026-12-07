@@ -600,6 +600,18 @@ p.prose { margin: 0; }
   .points { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  /* tabs: equal-width segments in one row; long names wrap inside their segment */
+  .controls { gap: .75rem; }
+  .tabs {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    width: 100%; border-radius: 14px; gap: .25rem;
+  }
+  .tab {
+    border-radius: 10px; padding: .55rem .35rem;
+    font-size: .8125rem; line-height: 1.25; text-align: center;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .playtoggle { margin-left: auto; padding: .45rem .85rem; }
   .hero__grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
   .hero__tile span { display: none; }
   .hero__note { white-space: normal; text-align: center; width: max-content; max-width: 90vw; }
