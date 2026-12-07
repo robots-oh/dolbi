@@ -176,7 +176,7 @@
   /* ---------- sections ---------- */
   function renderMeta(c) {
     const { meta } = c;
-    document.title = `${meta.acronym}: ${meta.title}`;
+    document.title = meta.acronym;   // browser tab shows just "DOLBi"
 
     // one "key" per initial (D, O, L, Bi), pressed in turn forever
     const keys = (meta.highlight || []).join("") === meta.acronym ? meta.highlight : [...meta.acronym];
