@@ -195,7 +195,8 @@
       },
       {
         "src": "static/videos/demos/wild_5.mp4",
-        "poster": "static/videos/demos/wild_5.jpg"
+        "poster": "static/videos/demos/wild_5.jpg",
+        "focus": "8% 50%"
       }
     ]
   },

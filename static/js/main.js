@@ -107,9 +107,10 @@
     const cls = ["frame", ratio === "4:3" ? "frame--43" : "", ratio === "16:10" ? "frame--1610" : "", fit === "contain" ? "frame--contain" : "", extraClass || ""].filter(Boolean).join(" ");
     const box = h("div", { class: cls });
     if (media.type === "image") {
-      box.append(h("img", { src: media.src, alt: media.alt || "", loading: "lazy", decoding: "async" }));
+      box.append(h("img", { src: media.src, alt: media.alt || "", loading: "lazy", decoding: "async", style: media.focus ? `object-position:${media.focus}` : null }));
     } else {
       const v = videoEl(media, { label });
+      if (media.focus) v.style.objectPosition = media.focus;   // which part of the frame to keep when cropped
       box.append(v);
       if (!motionOK) {
         box.classList.add("is-paused");
