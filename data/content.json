@@ -1,0 +1,567 @@
+{
+  "meta": {
+    "acronym": "DOLBi",
+    "title": "Demonstration-Based Object-centric Learning for Bimanual Manipulation",
+    "highlight": [
+      "D",
+      "O",
+      "L",
+      "Bi"
+    ],
+    "venue": {
+      "short": "IEEE T-ASE 2026",
+      "full": "IEEE Transactions on Automation Science and Engineering"
+    },
+    "authors": [
+      {
+        "name": "Daewon Choi",
+        "url": "https://choibigo.github.io/",
+        "equal": true
+      },
+      {
+        "name": "Sehyun Min",
+        "url": "https://sites.google.com/view/robots-oh/members?authuser=0",
+        "equal": true
+      },
+      {
+        "name": "Yoonseon Oh",
+        "url": "https://sites.google.com/view/robots-oh/yoonseon-oh?authuser=0"
+      }
+    ],
+    "affiliations": [],
+    "links": [
+      {
+        "label": "Paper",
+        "url": "",
+        "icon": "paper",
+        "soon": "The paper will be linked here once it is published online."
+      },
+      {
+        "label": "Code",
+        "url": "",
+        "icon": "code",
+        "soon": "Code will be released here soon."
+      },
+      {
+        "label": "Video",
+        "url": "https://www.youtube.com/watch?v=kBNEKoDxxGw",
+        "icon": "play"
+      },
+      {
+        "label": "BibTeX",
+        "icon": "quote",
+        "action": "bibtex"
+      }
+    ],
+    "equalNote": "Equal contribution",
+    "comingSoonTitle": "Coming soon",
+    "titleBreakAfter": "Learning"
+  },
+  "hero": {
+    "videos": [
+      {
+        "src": "static/videos/hero/cups.mp4",
+        "poster": "static/videos/hero/cups.jpg"
+      },
+      {
+        "src": "static/videos/hero/pour.mp4",
+        "poster": "static/videos/hero/pour.jpg"
+      },
+      {
+        "src": "static/videos/hero/truck.mp4",
+        "poster": "static/videos/hero/truck.jpg"
+      },
+      {
+        "src": "static/videos/hero/wipe.mp4",
+        "poster": "static/videos/hero/wipe.jpg"
+      }
+    ]
+  },
+  "pipeline": {
+    "title": "Human video in, any robot out",
+    "steps": [
+      {
+        "title": "Record a person",
+        "text": "A phone video of the task. FoundationPose tracks both objects in 6D; hands are ignored.",
+        "media": {
+          "type": "video",
+          "src": "static/videos/demos/pose_pour.mp4",
+          "poster": "static/videos/demos/pose_pour.jpg"
+        }
+      },
+      {
+        "title": "Map to object space",
+        "text": "Poses are re-expressed in an anchor frame between the two objects, so the task is pure relative motion.",
+        "media": {
+          "type": "image",
+          "src": "static/images/object_space.webp",
+          "alt": "Anchor frame placed midway between object 0 and object 1, with axes derived from their shared up direction and the line connecting them."
+        }
+      },
+      {
+        "title": "Run on any robot",
+        "text": "A diffusion transformer predicts the next object keyposes; a fixed grasp transform turns them into arm targets.",
+        "media": {
+          "type": "video",
+          "src": "static/videos/rollouts/pour_1.mp4",
+          "poster": "static/videos/rollouts/pour_1.jpg"
+        }
+      }
+    ]
+  },
+  "overview": {
+    "title": "Overview Video",
+    "youtube": "",
+    "src": "static/videos/dolbi_overview.mp4",
+    "poster": "static/videos/dolbi_overview.jpg"
+  },
+  "abstract": {
+    "title": "Abstract",
+    "paragraphs": [
+      "To date, most research on bimanual manipulation has relied heavily on explicit robot action data, whose collection is notoriously costly, complex, and labor-intensive. To overcome this limitation, we propose DOLBi, a novel framework for bimanual robot manipulation that eliminates the need for such action data. Our method generates manipulation behaviors based on object-centric representations learned directly from human demonstrations, significantly alleviating the data acquisition burden while enabling efficient learning for complex tasks.",
+      "On benchmark tasks involving interactions between two objects, DOLBi outperforms existing methods that do not require explicit robot action data and remains competitive with state-of-the-art approaches trained using robot demonstrations. Beyond improved data efficiency, our object-centric representation naturally serves as a universal interface across different embodiments. As a result, the same learned policy can be transferred to heterogeneous manipulation systems without additional policy fine-tuning, including different robot manipulators, robots equipped with different end-effectors (e.g., suction and parallel-jaw grippers), and human–robot collaboration settings.",
+      "Extensive real-world cross-embodiment experiments demonstrate the feasibility, robustness, and versatility of the proposed framework. By bridging human demonstrations and physical robot deployment, DOLBi provides a practical and scalable approach to learning bimanual manipulation policies across diverse robotic platforms."
+    ]
+  },
+  "method": {
+    "title": "Method",
+    "figure": {
+      "src": "static/images/method.webp",
+      "alt": "DOLBi overview: collecting data from human demonstrations with dual-object pose estimation, training a diffusion transformer on multi-modal context, and closed-loop policy rollout.",
+      "caption": "Human videos become object-space trajectories (top left). Language, object crops, poses and inter-object relations condition a diffusion transformer that predicts next keyposes and task progress (bottom). Deployment runs closed-loop on live poses (right)."
+    },
+    "points": [
+      {
+        "title": "Canonical object space",
+        "text": "An anchor frame between the objects at t = 0. Without it, simulation success drops from 93.3% to 0%."
+      },
+      {
+        "title": "Interaction-aware keyframes",
+        "text": "Keyframes from object acceleration peaks and relative-pose changes, catching slow interaction stages."
+      },
+      {
+        "title": "Inter-object encoder",
+        "text": "A dedicated token for relative position, rotation and distance. Rotation helps most; all three work best."
+      },
+      {
+        "title": "Grasp recovery",
+        "text": "Re-estimates the object-to-gripper transform when poses drift. Lifts success under grasp errors from 4.0% to 77.0%."
+      }
+    ]
+  },
+  "demos": {
+    "title": "Human demonstrations",
+    "text": "15 phone clips per task, ~9 s each, filmed naturally. Boxes show the tracked 6D object poses.",
+    "tracked": [
+      {
+        "task": "Clinking cups",
+        "src": "static/videos/demos/pose_cups.mp4",
+        "poster": "static/videos/demos/pose_cups.jpg"
+      },
+      {
+        "task": "Pouring water",
+        "src": "static/videos/demos/pose_pour.mp4",
+        "poster": "static/videos/demos/pose_pour.jpg"
+      },
+      {
+        "task": "Stowing a truck",
+        "src": "static/videos/demos/pose_truck.mp4",
+        "poster": "static/videos/demos/pose_truck.jpg"
+      },
+      {
+        "task": "Wiping a dish",
+        "src": "static/videos/demos/pose_wipe.mp4",
+        "poster": "static/videos/demos/pose_wipe.jpg"
+      }
+    ],
+    "wildTitle": "Recorded anywhere",
+    "wildText": "Only object motion matters, so any setting works.",
+    "wild": [
+      {
+        "src": "static/videos/demos/wild_1.mp4",
+        "poster": "static/videos/demos/wild_1.jpg"
+      },
+      {
+        "src": "static/videos/demos/wild_2.mp4",
+        "poster": "static/videos/demos/wild_2.jpg"
+      },
+      {
+        "src": "static/videos/demos/wild_3.mp4",
+        "poster": "static/videos/demos/wild_3.jpg"
+      },
+      {
+        "src": "static/videos/demos/wild_4.mp4",
+        "poster": "static/videos/demos/wild_4.jpg"
+      },
+      {
+        "src": "static/videos/demos/wild_5.mp4",
+        "poster": "static/videos/demos/wild_5.jpg"
+      }
+    ]
+  },
+  "realWorld": {
+    "title": "Real-world rollouts",
+    "methods": [
+      {
+        "id": "dolbi",
+        "name": "DOLBi (ours)"
+      },
+      {
+        "id": "yoto",
+        "name": "YOTO++"
+      },
+      {
+        "id": "rigvid",
+        "name": "RIGVid"
+      },
+      {
+        "id": "rekep",
+        "name": "ReKep"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "cups",
+        "name": "Clinking cups",
+        "summary": "Lift two cups and clink them together.",
+        "milestones": [
+          "Pick up both cups",
+          "Face the cups",
+          "Make contact"
+        ],
+        "success": {
+          "dolbi": 98.4,
+          "yoto": 97.6,
+          "rigvid": 63.2,
+          "rekep": 63.2
+        },
+        "score": 0.995,
+        "videos": [
+          {
+            "src": "static/videos/rollouts/cups_1.mp4",
+            "poster": "static/videos/rollouts/cups_1.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/cups_2.mp4",
+            "poster": "static/videos/rollouts/cups_2.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/cups_3.mp4",
+            "poster": "static/videos/rollouts/cups_3.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/cups_4.mp4",
+            "poster": "static/videos/rollouts/cups_4.jpg"
+          }
+        ]
+      },
+      {
+        "id": "pour",
+        "name": "Pouring water",
+        "summary": "Tilt a pitcher to pour beads into a cup.",
+        "milestones": [
+          "Pick up both",
+          "Aim the spout",
+          "Tilt ≥ 90°",
+          "Pour ≥ 5 beads"
+        ],
+        "success": {
+          "dolbi": 67.2,
+          "yoto": 69.6,
+          "rigvid": 8.8,
+          "rekep": 0.0
+        },
+        "score": 0.914,
+        "videos": [
+          {
+            "src": "static/videos/rollouts/pour_1.mp4",
+            "poster": "static/videos/rollouts/pour_1.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/pour_2.mp4",
+            "poster": "static/videos/rollouts/pour_2.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/pour_3.mp4",
+            "poster": "static/videos/rollouts/pour_3.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/pour_4.mp4",
+            "poster": "static/videos/rollouts/pour_4.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/pour_5.mp4",
+            "poster": "static/videos/rollouts/pour_5.jpg"
+          }
+        ]
+      },
+      {
+        "id": "truck",
+        "name": "Stowing a truck",
+        "summary": "Lower a toy truck into a held basket.",
+        "milestones": [
+          "Pick up both",
+          "Align above basket",
+          "Place inside"
+        ],
+        "success": {
+          "dolbi": 96.8,
+          "yoto": 92.8,
+          "rigvid": 38.4,
+          "rekep": 29.6
+        },
+        "score": 0.989,
+        "videos": [
+          {
+            "src": "static/videos/rollouts/truck_1.mp4",
+            "poster": "static/videos/rollouts/truck_1.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/truck_2.mp4",
+            "poster": "static/videos/rollouts/truck_2.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/truck_3.mp4",
+            "poster": "static/videos/rollouts/truck_3.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/truck_4.mp4",
+            "poster": "static/videos/rollouts/truck_4.jpg"
+          }
+        ]
+      },
+      {
+        "id": "wipe",
+        "name": "Wiping a dish",
+        "summary": "Wipe a full circle on a dish held level.",
+        "milestones": [
+          "Pick up both",
+          "Level the dish",
+          "Reach start point",
+          "Wipe ¼",
+          "Wipe ½",
+          "Wipe ¾",
+          "Full circle"
+        ],
+        "success": {
+          "dolbi": 62.4,
+          "yoto": 53.6,
+          "rigvid": 0.0,
+          "rekep": 0.0
+        },
+        "score": 0.821,
+        "videos": [
+          {
+            "src": "static/videos/rollouts/wipe_2.mp4",
+            "poster": "static/videos/rollouts/wipe_2.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/wipe_1.mp4",
+            "poster": "static/videos/rollouts/wipe_1.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/wipe_3.mp4",
+            "poster": "static/videos/rollouts/wipe_3.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/wipe_4.mp4",
+            "poster": "static/videos/rollouts/wipe_4.jpg"
+          },
+          {
+            "src": "static/videos/rollouts/wipe_5.mp4",
+            "poster": "static/videos/rollouts/wipe_5.jpg"
+          }
+        ]
+      }
+    ],
+    "speed": "×3"
+  },
+  "crossEmbodiment": {
+    "title": "Cross-embodiment",
+    "baseline": {
+      "name": "two UR5e arms",
+      "success": {
+        "cups": 98.4,
+        "pour": 67.2,
+        "truck": 96.8,
+        "wipe": 62.4
+      }
+    },
+    "configs": [
+      {
+        "id": "franka",
+        "name": "UR5e + Franka",
+        "description": "Left arm swapped for a Franka.",
+        "success": {
+          "cups": 100.0,
+          "pour": 60.8,
+          "truck": 91.2,
+          "wipe": 57.6
+        },
+        "videos": {
+          "cups": "static/videos/cross/franka_cups",
+          "pour": "static/videos/cross/franka_pour",
+          "truck": "static/videos/cross/franka_truck",
+          "wipe": "static/videos/cross/franka_wipe"
+        }
+      },
+      {
+        "id": "human",
+        "name": "Human + UR5e",
+        "description": "A person holds one object; the robot follows.",
+        "success": {
+          "cups": 100.0,
+          "pour": 81.6,
+          "truck": 97.6,
+          "wipe": 78.4
+        },
+        "videos": {
+          "cups": "static/videos/cross/human_cups",
+          "pour": "static/videos/cross/human_pour",
+          "truck": "static/videos/cross/human_truck",
+          "wipe": "static/videos/cross/human_wipe"
+        }
+      },
+      {
+        "id": "suction",
+        "name": "Suction + parallel jaw",
+        "description": "One gripper swapped for EPick suction.",
+        "success": {
+          "cups": 100.0,
+          "pour": 64.8,
+          "truck": 96.0,
+          "wipe": 67.2
+        },
+        "videos": {
+          "cups": "static/videos/cross/suction_cups",
+          "pour": "static/videos/cross/suction_pour",
+          "truck": "static/videos/cross/suction_truck",
+          "wipe": "static/videos/cross/suction_wipe"
+        }
+      }
+    ],
+    "speed": "×3"
+  },
+  "simulation": {
+    "title": "Simulation benchmark",
+    "text": "Ten dual-object tasks in CoppeliaSim. One camera, no robot actions, on par with action-trained baselines.",
+    "chartTitle": "Average success, 10 tasks (%)",
+    "rows": [
+      {
+        "name": "DOLBi (ours)",
+        "cameras": 1,
+        "actionFree": true,
+        "value": 93.28
+      },
+      {
+        "name": "3DFA",
+        "cameras": 3,
+        "actionFree": false,
+        "value": 94.8
+      },
+      {
+        "name": "3DDA",
+        "cameras": 3,
+        "actionFree": false,
+        "value": 94.4
+      },
+      {
+        "name": "3DFA",
+        "cameras": 1,
+        "actionFree": false,
+        "value": 91.6
+      },
+      {
+        "name": "3DDA",
+        "cameras": 1,
+        "actionFree": false,
+        "value": 90.0
+      },
+      {
+        "name": "PPI",
+        "cameras": 6,
+        "actionFree": false,
+        "value": 50.8
+      },
+      {
+        "name": "PerAct²",
+        "cameras": 6,
+        "actionFree": false,
+        "value": 6.4
+      }
+    ],
+    "videos": [
+      {
+        "task": "Clinking cups",
+        "success": 98.4,
+        "src": "static/videos/sim/cups.mp4",
+        "poster": "static/videos/sim/cups.jpg"
+      },
+      {
+        "task": "Closing a pot",
+        "success": 98.4,
+        "src": "static/videos/sim/pot.mp4",
+        "poster": "static/videos/sim/pot.jpg"
+      },
+      {
+        "task": "Hanging a cup",
+        "success": 94.4,
+        "src": "static/videos/sim/hang_cup.mp4",
+        "poster": "static/videos/sim/hang_cup.jpg"
+      },
+      {
+        "task": "Placing a figure",
+        "success": 94.4,
+        "src": "static/videos/sim/figure.mp4",
+        "poster": "static/videos/sim/figure.jpg"
+      },
+      {
+        "task": "Placing a flower",
+        "success": 95.2,
+        "src": "static/videos/sim/flower.mp4",
+        "poster": "static/videos/sim/flower.jpg"
+      },
+      {
+        "task": "Pouring water",
+        "success": 88.8,
+        "src": "static/videos/sim/pour.mp4",
+        "poster": "static/videos/sim/pour.jpg"
+      },
+      {
+        "task": "Scanning a bottle",
+        "success": 99.2,
+        "src": "static/videos/sim/scan.mp4",
+        "poster": "static/videos/sim/scan.jpg"
+      },
+      {
+        "task": "Screwing a cap",
+        "success": 85.6,
+        "src": "static/videos/sim/screw.mp4",
+        "poster": "static/videos/sim/screw.jpg"
+      },
+      {
+        "task": "Stowing an object",
+        "success": 91.2,
+        "src": "static/videos/sim/stow.mp4",
+        "poster": "static/videos/sim/stow.jpg"
+      },
+      {
+        "task": "Wiping a dish",
+        "success": 87.2,
+        "src": "static/videos/sim/wipe.mp4",
+        "poster": "static/videos/sim/wipe.jpg"
+      }
+    ],
+    "videosNote": "DOLBi success rate per task, 125 episodes each."
+  },
+  "closing": {
+    "title": "Thanks for visiting!",
+    "video": {
+      "src": "static/videos/hello_robot.mp4",
+      "poster": "static/videos/hello_robot.jpg",
+      "alt": "A small cartoon robot waving hello"
+    }
+  },
+  "bibtex": "@article{choi2026dolbi,\n  title   = {DOLBi: Demonstration-Based Object-Centric Learning for Bimanual Manipulation},\n  author  = {Choi, Daewon and Min, Sehyun and Oh, Yoonseon},\n  journal = {IEEE Transactions on Automation Science and Engineering},\n  year    = {2026}\n}",
+  "footer": "Videos and figures © the DOLBi authors."
+}

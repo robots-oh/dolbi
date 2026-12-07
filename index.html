@@ -1,1 +1,185 @@
-DOLBi Test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOLBi: Demonstration-Based Object-centric Learning for Bimanual Manipulation</title>
+  <meta name="description" content="DOLBi learns bimanual robot manipulation from human demonstration videos alone and transfers the same policy across robots, grippers and human partners.">
+  <!-- Link previews (Slack, KakaoTalk, X...) need absolute URLs. Update if the Pages URL changes. -->
+  <link rel="canonical" href="https://robots-oh.github.io/dolbi/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://robots-oh.github.io/dolbi/">
+  <meta property="og:title" content="DOLBi: Demonstration-Based Object-centric Learning for Bimanual Manipulation">
+  <meta property="og:description" content="Bimanual skills from human videos, transferred to any robot. IEEE T-ASE 2026.">
+  <meta property="og:image" content="https://robots-oh.github.io/dolbi/static/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://robots-oh.github.io/dolbi/static/images/og.jpg">
+  <link rel="icon" href="static/images/favicon.ico" sizes="any">
+  <link rel="icon" href="static/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="static/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="static/images/favicon-180.png">
+
+  <link rel="preload" href="static/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <a class="topbar__mark" href="#top" aria-label="DOLBi, back to top" data-bind="acronymMark"></a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#top">Home</a>
+      <a href="#video">Video</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#embodiments">Cross-embodiment</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </header>
+
+  <!-- Hero: four live rollouts behind a light veil, as in the project slide -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__grid" data-bind="heroVideos" aria-hidden="true"></div>
+    <div class="hero__content">
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__acronym" data-bind="acronym"></span>
+        <span class="hero__fullname" data-bind="fullTitle"></span>
+      </h1>
+      <ul class="hero__authors" data-bind="authors"></ul>
+      <p class="hero__venue" data-bind="venue"></p>
+      <div class="hero__links" data-bind="links"></div>
+    </div>
+  </section>
+
+  <main id="main">
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 class="section__title" id="how-title" data-bind="pipelineTitle"></h2>
+        <ol class="pipeline" data-bind="pipeline"></ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="video" aria-labelledby="video-title">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <h2 class="section__title" id="video-title" data-bind="overviewTitle"></h2>
+        </div>
+        <div class="overview" data-bind="overview"></div>
+      </div>
+    </section>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-title">
+      <div class="wrap wrap--prose">
+        <h2 class="section__title" id="abstract-title" data-bind="abstractTitle"></h2>
+        <div class="prose" data-bind="abstract"></div>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 class="section__title" id="method-title" data-bind="methodTitle"></h2>
+        <figure class="figure figure--wide" data-bind="methodFigure"></figure>
+        <dl class="points" data-bind="methodPoints"></dl>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="demos" aria-labelledby="demos-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" id="demos-title" data-bind="demosTitle"></h2>
+          <p class="section__lede" data-bind="demosText"></p>
+        </div>
+        <div class="demo-grid" data-bind="demosTracked"></div>
+        <div class="wild">
+          <div class="wild__text">
+            <h3 class="subhead" data-bind="wildTitle"></h3>
+            <p data-bind="wildText"></p>
+          </div>
+          <div class="wild__strip" data-bind="demosWild"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" id="results-title" data-bind="realTitle"></h2>
+        </div>
+        <div class="controls">
+          <div class="tabs" role="tablist" aria-label="Real-world tasks" data-bind="taskTabs"></div>
+          <button class="playtoggle" type="button"></button>
+        </div>
+        <div class="task" data-bind="taskPanel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="embodiments" aria-labelledby="embodiments-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" id="embodiments-title" data-bind="crossTitle"></h2>
+        </div>
+        <div class="controls">
+          <div class="tabs tabs--ink" role="tablist" aria-label="Robot configurations" data-bind="crossTabs"></div>
+          <button class="playtoggle" type="button"></button>
+        </div>
+        <div class="cross" data-bind="crossPanel" role="tabpanel" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="section" id="simulation" aria-labelledby="sim-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title" id="sim-title" data-bind="simTitle"></h2>
+          <p class="section__lede" data-bind="simText"></p>
+        </div>
+        <div class="sim-videos" data-bind="simVideos" hidden></div>
+        <figure class="figure figure--wide" data-bind="simFigure"></figure>
+        <div class="simchart" data-bind="simChart"></div>
+      </div>
+    </section>
+
+
+    <section class="section section--tint" id="bibtex" aria-labelledby="bib-title">
+      <div class="wrap wrap--bib">
+        <div class="section__head section__head--row">
+          <h2 class="section__title" id="bib-title">BibTeX</h2>
+          <button class="btn btn--ghost" type="button" id="copy-bib">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex"><code data-bind="bibtex"></code></pre>
+      </div>
+    </section>
+
+    <section class="closing" id="hello" aria-labelledby="closing-title">
+      <div class="closing__robot" data-bind="closingVideo"></div>
+      <p class="closing__title" id="closing-title" data-bind="closingTitle"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="footer__mark" data-bind="acronymMark"></span>
+      <p data-bind="footer"></p>
+    </div>
+  </footer>
+
+  <!-- shared popup: "Coming soon" for Paper / Code / Video, and the BibTeX entry -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modal-title"></h2>
+      <button class="modal__close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="modal-body"></div>
+  </dialog>
+
+  <div class="load-error" id="load-error" hidden>
+    <p><strong>Page content could not be loaded.</strong></p>
+    <p>Browsers block <code>data/content.json</code> when this file is opened directly. Run <code>python -m http.server</code> in this folder and open <code>http://localhost:8000</code>.</p>
+  </div>
+
+  <script src="static/js/main.js" defer></script>
+</body>
+</html>

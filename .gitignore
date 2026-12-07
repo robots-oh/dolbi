@@ -1,0 +1,8 @@
+# raw source clips (too large for GitHub; web versions live in static/videos)
+video_clip/
+video_clip.zip
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
