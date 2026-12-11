@@ -32,9 +32,8 @@
     "links": [
       {
         "label": "Paper",
-        "url": "",
-        "icon": "paper",
-        "soon": "The paper will be linked here once it is published online."
+        "url": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11841169",
+        "icon": "paper"
       },
       {
         "label": "Code",
