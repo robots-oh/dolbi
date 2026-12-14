@@ -37,9 +37,8 @@
       },
       {
         "label": "Code",
-        "url": "",
-        "icon": "code",
-        "soon": "Code will be released here soon."
+        "url": "https://github.com/robots-oh/dolbi-code",
+        "icon": "code"
       },
       {
         "label": "Video",
